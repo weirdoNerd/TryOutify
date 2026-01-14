@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Berlangsung - TryOutify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ujian.css"> 
+
+    <style>
+        /* CSS Cadangan jika ujian.css bermasalah */
+        body { background-color: #f4f6f9; font-family: 'Poppins', sans-serif; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; padding-bottom: 60px; }
+        .header-ujian { background: white; padding: 20px; border-radius: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .soal-card { background: white; padding: 30px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .nomor-soal { font-weight: 600; color: #888; display: block; margin-bottom: 10px; }
+        .pertanyaan { font-size: 18px; font-weight: 500; margin-bottom: 20px; }
+        .pilihan-label { display: flex; align-items: center; padding: 15px; border: 2px solid #eee; border-radius: 10px; cursor: pointer; margin-bottom: 10px; transition:0.2s; }
+        .pilihan-label:hover { border-color: #5444bc; background: #f9f8ff; }
+        .pilihan-label input { margin-right: 15px; transform: scale(1.2); }
+        .btn-submit { width: 100%; padding: 15px; background: #5444bc; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 20px; }
+        .btn-submit:hover { background: #3e329e; }
+        
+        /* RWD Mobile */
+        @media (max-width: 768px) {
+            .header-ujian { flex-direction: column; gap: 10px; text-align: center; }
+            .pilihan-label { padding: 12px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-ujian">
+            <h2 id="judulMapel">Memuat Soal...</h2>
+            <div class="timer" style="background:#ffebee; color:#c62828; padding:5px 15px; border-radius:20px; font-weight:bold;">
+                Ujian Sedang Berlangsung
+            </div>
+        </div>
+
+        <form id="formUjian">
+            <div id="soalContainer">
+                <p style="text-align:center;">Sedang memuat bank soal...</p>
+            </div>
+            
+            <button type="button" class="btn-submit" onclick="selesaiUjian()">Kirim Jawaban & Selesai</button>
+        </form>
+    </div>
+
+    <script src="ujian.js"></script>
+
+</body>
+</html>

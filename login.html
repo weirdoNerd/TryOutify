@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - TryOutify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-card h2 { color: #5444bc; margin-bottom: 10px; font-size: 28px; }
+        .login-card p { color: #666; margin-bottom: 30px; font-size: 14px; }
+
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: #333; }
+        .form-group input {
+            width: 100%; padding: 12px; border: 2px solid #eee;
+            border-radius: 8px; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus { border-color: #5444bc; }
+
+        .btn-login {
+            width: 100%; padding: 15px; background: #5444bc; color: white;
+            border: none; border-radius: 10px; font-size: 16px; font-weight: 600;
+            cursor: pointer; transition: 0.3s; margin-top: 10px;
+        }
+        .btn-login:hover { background: #3e329e; }
+        
+        .note { margin-top: 20px; font-size: 12px; color: #888; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h2>Selamat Datang</h2>
+        <p id="paketInfo">Silakan login untuk memulai belajar.</p>
+
+        <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="namaUser" placeholder="Masukkan nama Anda" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Email (Opsional)</label>
+                <input type="email" id="emailUser" placeholder="contoh@email.com">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="******" required>
+            </div>
+
+            <button type="submit" class="btn-login">Masuk Sekarang</button>
+        </form>
+        
+        <p class="note">Catatan: Ini adalah simulasi login.</p>
+    </div>
+
+    <script>
+        // 1. Cek apakah user sudah memilih paket sebelumnya
+        const paketDipilih = localStorage.getItem('user_paket');
+        if (paketDipilih) {
+            document.getElementById('paketInfo').innerText = `Anda memilih ${paketDipilih}. Login untuk melanjutkan.`;
+        }
+
+        // 2. Fungsi Login Simulasi
+        function handleLogin(event) {
+            event.preventDefault(); // Mencegah reload halaman
+            
+            const nama = document.getElementById('namaUser').value;
+            const email = document.getElementById('emailUser').value;
+
+            // Simpan Profil ke LocalStorage (Database Bohongan)
+            const profilUser = {
+                nama: nama,
+                email: email,
+                isLoggedIn: true
+            };
+            
+            localStorage.setItem('user_profile', JSON.stringify(profilUser));
+
+            // Redirect ke Dashboard
+            alert("Login Berhasil!");
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>
